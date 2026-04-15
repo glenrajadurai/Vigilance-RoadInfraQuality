@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VIGILANCE | Intelligence Portal</title>
+<style>
+    /* Global Styles */
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #fcfcfc;
+        color: #1e293b;
+        margin: 0;
+    }
+
+    /* Navbar Styling */
+    .navbar {
+        background: white;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 3px solid #b91c1c;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+        font-size: 20px;
+        font-weight: 800;
+        color: #b91c1c;
+        letter-spacing: 1px;
+    }
+
+    .logo span {
+        color: #64748b;
+        font-weight: 400;
+        font-size: 14px;
+        margin-left: 10px;
+        border-left: 1px solid #ddd;
+        padding-left: 10px;
+    }
+
+    .live {
+        font-size: 11px;
+        font-weight: 700;
+        color: #b91c1c;
+        animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+        50% { opacity: 0.3; }
+    }
+
+    /* Layout Container */
+    .container {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 25px;
+        padding: 25px;
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+
+    /* Sidebar Controls */
+    .sidebar {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        height: fit-content;
+    }
+
+    .sidebar h3 {
+        font-size: 13px;
+        color: #7f1d1d;
+        margin-top: 0;
+        text-transform: uppercase;
+        border-bottom: 1px solid #fee2e2;
+        padding-bottom: 10px;
+    }
+
+    .filter-group {
+        margin-bottom: 15px;
+    }
+
+    .filter-group label {
+        display: block;
+        font-size: 10px;
+        font-weight: 800;
+        color: #64748b;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+    }
+
+    select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        background: #fff;
+        font-size: 14px;
+    }
+
+    .btn-apply {
+        width: 100%;
+        background: #b91c1c;
+        color: white;
+        padding: 14px;
+        border: none;
+        border-radius: 4px;
+        font-weight: 700;
+        cursor: pointer;
+        text-transform: uppercase;
+        margin-top: 10px;
+    }
+
+    .btn-apply:hover {
+        background: #991b1b;
+    }
+
+    .stat-card {
+        background: #450a0a;
+        color: white;
+        padding: 20px;
+        border-radius: 6px;
+        margin-top: 25px;
+        text-align: center;
+    }
+
+    /* Dashboard Main Content */
+    .main-content {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .chart-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        text-align: center;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    }
+
+    .full-width {
+        grid-column: 1 / span 2;
+    }
+
+    .card-title {
+        font-size: 11px;
+        font-weight: 800;
+        color: #94a3b8;
+        text-align: left;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Image Display Settings */
+    .card img {
+        width: 100%;
+        height: auto;
+        max-height: 450px;
+        object-fit: contain;
+        display: block;
+        margin: 0 auto;
+    }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">VIGILANCE <span>Intelligence System</span></div>
+</div>
+
+<div class="container">
+    <div class="sidebar">
+        <h3>Analytic Parameters</h3>
+        <form method="GET">
+            <div class="filter-group"><label>Jurisdiction</label>
+                <select name="city"><option value="All">All Regions</option><option value="Mumbai" {% if selected_city == 'Mumbai' %}selected{% endif %}>Mumbai</option><option value="Delhi" {% if selected_city == 'Delhi' %}selected{% endif %}>Delhi</option></select>
+            </div>
+            <div class="filter-group"><label>Environment</label>
+                <select name="weather"><option value="All">All Weather</option><option value="Clear" {% if selected_weather == 'Clear' %}selected{% endif %}>Clear</option><option value="Rainy" {% if selected_weather == 'Rainy' %}selected{% endif %}>Rainy</option></select>
+            </div>
+            <div class="filter-group"><label>Severity</label>
+                <select name="severity"><option value="All">All Levels</option><option value="Minor" {% if selected_severity == 'Minor' %}selected{% endif %}>Minor</option><option value="Severe" {% if selected_severity == 'Severe' %}selected{% endif %}>Severe</option></select>
+            </div>
+            <button type="submit" class="btn-apply">Run Intelligence</button>
+        </form>
+        <div class="stat-card"><small>TOTAL INCIDENTS</small><div>{{ total_accidents }}</div></div>
+    </div>
+
+    <div class="main-content">
+        <div class="chart-grid">
+            <div class="card">
+                <div class="card-title">Risk Severity Correlation</div>
+                <img src="data:image/png;base64,{{ graph1 }}">
+            </div>
+            <div class="card">
+                <div class="card-title">Infrastructure Distribution</div>
+                <img src="data:image/png;base64,{{ graph2 }}">
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
